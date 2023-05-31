@@ -16,7 +16,7 @@ Each component of the project - desktop tool, frontend, and backend - has its ow
 
 # Monorepo Structure
 
-This section of the docs only discusses each project component. See their individual wiki pages (linked above) for more detail.
+This section of the docs only discusses each project component at a high level. See their individual wiki pages (linked above) for more detail.
 
 ## Backend
 
