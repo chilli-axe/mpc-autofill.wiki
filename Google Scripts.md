@@ -2,7 +2,7 @@
 
 The desktop tool relies on the following Google Script endpoints for data retrieval. The endpoint URLs are hard-coded into the tool.
 
-## Image Name
+# Image Name Script
 
 Deployed at: https://script.google.com/macros/s/AKfycbw90rkocSdppkEuyVdsTuZNslrhd5zNT3XMgfucNMM1JjhLl-Q/exec
 
@@ -22,7 +22,7 @@ function doPost(e) {
 }
 ```
 
-## Image Content
+# Image Content Script
 
 Deployed at: https://script.google.com/macros/s/AKfycbzzCWc2x3tfQU1Zp45LB1P19FNZE-4njwzfKT5_Rx399h-5dELZWyvf/exec
 
