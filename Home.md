@@ -1,15 +1,14 @@
 Welcome to the mpc-autofill wiki!
 
-
 # Documentation
 
 Each component of the project - desktop tool, frontend, and backend - has its own documentation. Links are below:
 
-| Component    | Root Directory  | Description                                                                                           | Link to Docs         |
-|--------------|-----------------|-------------------------------------------------------------------------------------------------------|----------------------|
-| Desktop tool | `/desktop-tool` | The tool that auto-fills your project into [MakePlayingCards.com](https://www.makeplayingcards.com/). | [Docs](Desktop Tool) |
-| Frontend     | `/frontend`     | The standalone (static) frontend which facilitates MPC project creation.                              | [Docs](Frontend)     |
-| Backend      | `/MPCAutofill`  | The web backend that MPC Autofill servers run on.                                                     | [Docs](Backend)      |
+| Component    | Root Directory  | Description                                                                                           | Link to Docs           |
+| ------------ | --------------- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
+| Desktop tool | `/desktop-tool` | The tool that auto-fills your project into [MakePlayingCards.com](https://www.makeplayingcards.com/). | \[Docs\](Desktop Tool) |
+| Frontend     | `/frontend`     | The standalone (static) frontend which facilitates MPC project creation.                              | [Docs](Frontend)       |
+| Backend      | `/MPCAutofill`  | The web backend that MPC Autofill servers run on.                                                     | [Docs](Backend)        |
 
 # Contributing
 

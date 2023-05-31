@@ -39,7 +39,7 @@ pre-commit install
 
 2. Set up your environment variables. Copy the `.env.dist` file as a new file called `.env.local` and configure it according to the table in the next section.
 
-3. Within the `/frontend` folder, install the project dependencies:
+1. Within the `/frontend` folder, install the project dependencies:
 
 ```text
 npm install
