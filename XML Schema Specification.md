@@ -40,6 +40,8 @@ The project uses an XML-based schema for encoding project data between the front
 
 # XML Elements
 
+- The XML document should contain a single `order` tag and contain the following elements:
+
 ## Order Details
 
 - Defined in the `details` tag as:
