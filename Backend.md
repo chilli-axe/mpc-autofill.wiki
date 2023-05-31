@@ -1,5 +1,3 @@
-# MPC Autofill Backend
-
 # Preparation
 
 Before the web application can be started, a couple of user files need to be prepared and copied to the right places.

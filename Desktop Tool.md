@@ -1,5 +1,3 @@
-# MPC Autofill Desktop Tool
-
 ## Overview
 
 This tool ingests XML files generated with this project's web component, and:
