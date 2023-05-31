@@ -1,6 +1,6 @@
 NOTE: This section of the project is in alpha state! Don't be surprised if you find incomplete features, bugs, and/or performance issues.
 
-## Overview
+# Overview
 
 - The MPC Autofill frontend integrates with the backend (in `/MPCAutofill`) as a decoupled deployment.
   - That is, the frontend is statically hosted on GitHub and any backend server deployed on the Internet can be connected to it.
@@ -12,6 +12,8 @@ NOTE: This section of the project is in alpha state! Don't be surprised if you f
   - Finely control the search results they see through a search settings interface.
   - Export the project in a format readable by the desktop tool.
   - Browse new cards added to the connected backend and review a summary of all sources configured in the backend.
+
+# Developer Guide
 
 ## Stack
 
@@ -27,9 +29,9 @@ NOTE: This section of the project is in alpha state! Don't be surprised if you f
   - As described in the root-level README doc, you will need the latest version of the Python `pre-commit` package.
   - The web browser of your choice.
 
-1. Install the project's pre-commit hooks. In the root directory:
+1. Install the project's pre-commit hooks. In the root directory, create and activate a Python virtual environment (with `venv`), then:
 
-```text
+```shell
 pre-commit install
 ```
 
@@ -39,23 +41,33 @@ pre-commit install
 
 1. Within the `/frontend` folder, install the project dependencies:
 
-```text
+```shell
 npm install
 ```
 
 4. Run the development server:
 
-```text
+```shell
 npm run dev
 ```
 
 - This will spin up a server hosting the frontend at `localhost:3000`.
 
-5. When you've made some changes, run the tests and build the project with Next.js:
+## Running the Test Suite
 
-```text
+When you've made some changes, run the tests from the `frontend` directory as follows:
+
+```shell
 npm run test
+```
+
+## Building the Project
+
+The frontend is built as a static Next.js application by running the following commands from the `frontend` directory:
+
+```shell
 npx next build
+npx next export
 ```
 
 ## Environment Variables

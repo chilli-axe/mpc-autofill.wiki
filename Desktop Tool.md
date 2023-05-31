@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 This tool ingests XML files generated with this project's web component, and:
 
@@ -9,7 +9,9 @@ Once the autofilling process completes, you can either complete and pay for your
 
 **Note**: Automated Chromium browsers do not support signing in with Google accounts for security reasons; you will need to create an account with MakePlayingCards directly and sign in with it.
 
-## User Guide
+# User Guide
+
+## Running the Tool
 
 ### Windows
 
@@ -18,25 +20,28 @@ Once the autofilling process completes, you can either complete and pay for your
 - Double-click the executable to run. If you have multiple XML files in the directory, you will be prompted to select one. **Do not** run it by dragging your XML file onto it.
 - If text doesn't seem to render properly (bold text and progress bars don't work), try right-clicking on the window, opening Properties, and setting the font to `Cascadia Mono`. You may also want to configure `cmd.exe` to default to this font.
 
-### macOS and Linux
+### macOS
 
-- Download the latest macOS or Linux release from [the Releases tab](https://github.com/chilli-axe/mpc-autofill/releases),
-- Your computer will probably not recognise the file as an executable, preventing you from double-clicking it on macOS and from running it in the Terminal in Linux. [This guide by Apple](https://support.apple.com/en-au/guide/terminal/apdd100908f-06b3-4e63-8a87-32e71241bab4/mac) has further information on the topic. Fixing it is easy:
-  - On **macOS**:
-    - Put `autofill-macos` and your XML file on your desktop
-    - Open the Terminal (this is located in `Applications/Utilities`),
-    - Type the following commands into the terminal window, one at a time (you can copy and paste them from here):
-      - `cd ~/Desktop`
-      - `chmod +x autofill-macos`
-    - Run the tool by double-clicking it. **Do not** run it by dragging your XML file onto it.
-  - On **Linux**:
-    - Put `autofill-linux` and your XML file on your desktop
-    - Open the Terminal,
-    - Type the following commands into the terminal window, one at a time (you can copy and paste them from here):
-      - `cd ~/Desktop`
-      - `chmod +x autofill-linux`
-      - `./autofill-linux`
+- Download the latest macOS release from [the Releases tab](https://github.com/chilli-axe/mpc-autofill/releases),
+- Your computer will probably not recognise the file as an executable, preventing you from double-clicking to run it. [This guide by Apple](https://support.apple.com/en-au/guide/terminal/apdd100908f-06b3-4e63-8a87-32e71241bab4/mac) has further information on the topic. Fixing it is easy:
+  - Put `autofill-macos` and your XML file on your desktop
+  - Open the Terminal (this is located in `Applications/Utilities`),
+  - Type the following commands into the terminal window, one at a time (you can copy and paste them from here):
+    - `cd ~/Desktop`
+    - `chmod +x autofill-macos`
+  - Run the tool by double-clicking it. **Do not** run it by dragging your XML file onto it.
 - You may have issues with running the executable on older versions of macOS [due to a limitation of PyInstaller](https://stackoverflow.com/questions/49908236/pyinstaller-executable-fails-on-old-os-x). GitHub is configured to compile the tool for Windows, macOS, and Linux (Ubuntu) on the latest available version of each operating system.
+
+### Linux
+
+- Download the latest Linux release from [the Releases tab](https://github.com/chilli-axe/mpc-autofill/releases),
+- Your computer will probably not recognise the file as an executable, preventing you from running it in the Terminal. [This guide by Apple](https://support.apple.com/en-au/guide/terminal/apdd100908f-06b3-4e63-8a87-32e71241bab4/mac) has further information on the topic. Fixing it is easy:
+  - Put `autofill-linux` and your XML file on your desktop
+  - Open the Terminal,
+  - Type the following commands into the terminal window, one at a time (you can copy and paste them from here):
+    - `cd ~/Desktop`
+    - `chmod +x autofill-linux`
+    - `./autofill-linux`
 
 ## Command-Line Arguments
 
@@ -90,35 +95,53 @@ This argument controls which algorithm is used for downscaling images in post-pr
 
 The documentation for how each algorithm compares is here: https://pillow.readthedocs.io/en/stable/handbook/concepts.html#filters-comparison-table
 
-## Developer Guide
+# Developer Guide
 
-### Running the Source Code
+## Stack
 
-From the base repo directory:
+The MPC Autofill desktop tool is a Python program that uses Selenium to control the user's Chromium browser, downloads Google Drive images through custom Google Scripts, processes images with numpy and pillow, and is distributed as executables with pyinstaller.
 
-- `cd autofill`,
-- Activate virtual environment or create one with `venv`,
-- Install requirements - `pip install -r requirements.txt`,
-- Run the tool - `python autofill.py`.
+## Local Environment Setup
 
-### Packaging with PyInstaller
+1. Install the project's pre-commit hooks. In the root directory, create and activate a Python virtual environment (with `venv`), then:
 
-From the base repo directory:
+```shell
+pre-commit install
+```
 
-- `cd autofill`,
-- Activate virtual environment or create one with `venv`,
-- Install requirements - `pip install -r requirements.txt`,
+- The pre-commit hooks will lint and format your code whenever you commit a change.
+
+2. Within the `desktop-tool` folder, install the project dependencies:
+
+```shell
+pip install -r requirements.txt
+```
+
+3. Run the tool:
+
+```shell
+python autofill.py
+```
+
+## Running the Test Suite
+
+From the `desktop-tool/tests` directory:
+
+1. Run the tests:
+
+```shell
+coverage run -m pytest test_desktop_client.py
+```
+
+2. Report on code coverage:
+
+```shell
+coverage report
+```
+
+## Building the Project
+
+From the `desktop-tool` directory:
+
 - Build with PyInstaller - `pyinstaller autofill.spec`,
 - The resultant executable will be in `/autofill/dist`.
-
-### Running the Test Suite
-
-Two tests in `tests/test_desktop_client.py` (at the bottom of the file) are marked as skip as they don't work consistently in GitHub Actions. I suggest commenting out the `pytest.mark.skip()` lines when running tests on your machine to run these. Note that they can take a couple of minutes to run as they put through small orders with MPC.
-From the base repo directory:
-
-- `cd autofill`,
-- Activate virtual environment or create one with `venv`,
-- Install requirements - `pip install -r requirements.txt`,
-- `cd tests`,
-- Run tests - `coverage run -m pytest test_desktop_client.py`,
-- Report on code coverage: `coverage report`.
