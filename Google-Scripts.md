@@ -8,6 +8,8 @@ Deployed at: https://script.google.com/macros/s/AKfycbw90rkocSdppkEuyVdsTuZNslrh
 
 This script returns the name and mime type of the Google Drive file specified in the `id` field of the POST request body.
 
+There's no reason why this can't be a GET endpoint - I just haven't gotten around to switching it over after initially setting it up as a POST endpoint.
+
 ```js
 function doPost(e) {
   return (function(id){
@@ -26,10 +28,10 @@ function doPost(e) {
 
 Deployed at: https://script.google.com/macros/s/AKfycbzzCWc2x3tfQU1Zp45LB1P19FNZE-4njwzfKT5_Rx399h-5dELZWyvf/exec
 
-This script returns the bytes of the Google Drive file specified in the `id` field of the POST request body.
+This script returns the base64 representation of the Google Drive file specified in the `id` field of the GET request body.
 
 ```js
-function doPost(e) {
+function doGet(e) {
   return (function(id){
     var file = DriveApp.getFileById(id);
     var size = file.getSize();
@@ -38,10 +40,8 @@ function doPost(e) {
       result = file.getBlob().getBytes();
     }
     return ContentService
-      .createTextOutput(JSON.stringify({
-        result: result,
-      }))
-      .setMimeType(ContentService.MimeType.JSON);
-  })(e.parameters.id);
+      .createTextOutput(Utilities.base64Encode(result))
+      .setMimeType(ContentService.MimeType.TEXT);
+  })(e.parameter.id);
 }
 ```
