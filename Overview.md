@@ -15,7 +15,7 @@ Double-faced cards are also a headache. If you want to order 396 cards and 2 of 
 MPC Autofill is intended to streamline and automate this process as much as possible, which it does in the following ways:
 
 - The web backend serves as an image aggregator. After it's been set up by an admin in your game's community, the server will continuously index all images uploaded to Google Drives connected to it. New Google Drives can be added to the server as necessary.
-- The web frontend serves as a self-service project editor. Once pointed at your community's server, you can upload the list of cards they'd like to print into the site and utilise our fully-featured editor to pick your favourite artworks and fine-tune their project.
+- The web frontend serves as a self-service project editor. Once pointed at your community's server, you can upload the list of cards they'd like to print into the site and utilise our fully-featured editor to pick your favourite artworks and fine-tune your project.
 - The desktop tool automates the process of turning your MPC Autofill project into an order with MakePlayingCards.com. It does this by downloading your project's full-res images from Google Drive while controlling your browser and automating the drag and drop process.
 
 # Using MPC Autofill
