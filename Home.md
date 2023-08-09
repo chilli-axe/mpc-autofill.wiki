@@ -35,7 +35,6 @@ This section of the docs only discusses each project component at a high level. 
 
 ## Frontend
 
-- **Note**: At time of writing, this component of the project is not yet stable. Please continue to use the legacy frontend in `/MPCAutofill` for a stable frontend experience.
 - Located in `/frontend`.
 - A web app that communicates with a specified MPC Autofill backend (hosted somewhere on the Internet) and facilitates the creation, customisation, and exporting of projects with drives linked to that backend.
 - Stack:
