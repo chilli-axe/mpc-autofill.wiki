@@ -1,5 +1,3 @@
-NOTE: This section of the project is in alpha state! Don't be surprised if you find incomplete features, bugs, and/or performance issues.
-
 # Overview
 
 - The MPC Autofill frontend integrates with the backend (in `/MPCAutofill`) as a decoupled deployment.
