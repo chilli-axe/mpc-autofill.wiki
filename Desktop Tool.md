@@ -49,6 +49,23 @@ Once the autofilling process completes, you can either complete and pay for your
 
 Passing the tool this command line argument will display a list of all valid command line arguments you can pass it.
 
+### Specifying a Browser (`-b`, `--browser`, `--binary-location`)
+
+**If no command line arguments are given, the tool will prompt you to specify this.**
+
+By default, the tool will configure a driver for Google Chrome. The three major Chromium-based browsers are supported (Chrome, Edge, and Brave), and you can specify which browser should be used to configure the driver with the `--browser` command line argument or you can enter the browser to use when prompted.
+
+If the tool does not automatically find your browser properly, you can manually pass it the path to your browser's executable (binary) with `--binary-location`.
+
+### Specifying a Site to Autofill Into (`--site`)
+
+**If no command line arguments are given, the tool will prompt you to specify this.**
+
+By default, the tool will auto-fill your project into https://makeplayingcards.com. Other sites owned by the same company are also supported - at time of writing, these are:
+
+- https://printerstudio.com
+- https://printerstudio.de
+
 ### Editing Existing Projects (`--skipsetup`)
 
 **If no command line arguments are given, the tool will prompt you to specify this.**
@@ -61,21 +78,25 @@ Some notes on how editing an existing project with `--skipsetup` works:
 - Any slots which have already been filled will not be refilled,
 - If an image is now allocated to more slots, the tool will fill the unfilled slots with the image from the first filled slot for that image.
 
-### Specifying a Browser (`-b`, `--browser`, `--binary-location`)
+## Automatically Saving Projects (`--auto-save/--no-auto-save`, `--auto-save-threshold`)
 
 **If no command line arguments are given, the tool will prompt you to specify this.**
 
-By default, the tool will configure a driver for Google Chrome. The three major Chromium-based browsers are supported (Chrome, Edge, and Brave), and you can specify which browser should be used to configure the driver with the `--browser` command line argument or you can enter the browser to use when prompted.
+By default, the tool will periodically save your project to your account with the targeted site (you will be prompted to sign into your account). This is intended to minimise time wastage in the scenario where an error occurs halfway through an auto-fill process.
 
-If the tool does not automatically find your browser properly, you can manually pass it the path to your browser's executable (binary) with `--binary-location`.
+Your project will be saved after every 5 (unique) cards are uploaded and filled into their corresponding slots and when transitioning from inserting card fronts to inserting card backs.
+
+You can opt out of this behaviour when the tool prompts you or by passing the `--no-auto-save` command line flag, and you can control how often your project is saved with the `--auto-save-threshold` command line argument.
 
 ### Exporting to PDF (`--exportpdf`)
 
 You can optionally export the downloaded images to a PDF which can be uploaded to a card printing site by using the `--exportpdf` command line argument. Once the images are downloaded, press enter and you'll be presented with a few questions. If you plan to upload the PDFs to MakePlayingCards, select `yes` when asked about storing the separate faces in their own PDF. If you plan to use DriveThruCards, select `no` for that question, and then set the number of cards to include per exported file. If using DriveThruCards, be aware that they have a file size upload limit of 1gb, so depending on the file size of the selected images, your order may need to be set to a lower number, like 30 or 40 cards.
 
-### Preventing System Sleep (`--allowsleep`)
+### Preventing System Sleep (`--allowsleep/--disallow-sleep`)
 
-By default, your computer is prevented from falling asleep during execution. This might require sudo/admin permissions on linux. System sleep during execution can be allowed with the `--allowsleep` command line argument.
+By default, your computer is prevented from falling asleep during execution. This might require sudo/admin permissions on linux.
+
+System sleep during execution can be allowed with the `--allowsleep` command line argument.
 
 ### Image Post-Processing (`--post-process-images`)
 
