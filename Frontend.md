@@ -76,5 +76,4 @@ A summary of the environment variables used in this project and their purposes i
 
 | Name                            | Description                                                                                                                                                    |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Your _Google Analytics measurement id_. <br/>Used by the [`nextjs-google-analytics`](https://github.com/MauricioRobayo/nextjs-google-analytics) package.       |
 | `NEXT_PUBLIC_BACKEND_URL`       | Specifying this will force the frontend to communicate with this URL (rather than allowing users to specify the backend for the frontend to communicate with). |
