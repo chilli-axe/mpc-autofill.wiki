@@ -19,7 +19,7 @@ The project uses an XML-based schema for encoding project data between the front
             <name>Rite of Flame.png</name>
             <query>rite of flame</query>
         </card>
-           <card>
+        <card>
             <id>1Sy9Me6fD3Kt6eWpN_RX3tGo2DqgUHFwa</id>
             <slots>4,5</slots>
             <name>0. Huntmaster of the Fells.png</name>
