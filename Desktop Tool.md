@@ -17,7 +17,7 @@ Once the autofilling process completes, you can either complete and pay for your
 
 - Download the latest Windows release from [the Releases tab](https://github.com/chilli-axe/mpc-autofill/releases),
 - Move the executable file into the same directory as your XML order,
-- Double-click the executable to run. If you have multiple XML files in the directory, you will be prompted to select one. **Do not** run it by dragging your XML file onto it.
+- Double-click the executable to run. If you have multiple XML files in the directory, you will be prompted to select which ones to process. **Do not** run it by dragging your XML files onto it.
 - If text doesn't seem to render properly (bold text and progress bars don't work), try right-clicking on the window, opening Properties, and setting the font to `Cascadia Mono`. You may also want to configure `cmd.exe` to default to this font.
 
 ### macOS
@@ -29,19 +29,56 @@ Once the autofilling process completes, you can either complete and pay for your
   - Type the following commands into the terminal window, one at a time (you can copy and paste them from here):
     - `cd ~/Desktop`
     - `chmod +x autofill-macos`
-  - Run the tool by double-clicking it. **Do not** run it by dragging your XML file onto it.
+  - Run the tool by double-clicking it. **Do not** run it by dragging your XML files onto it.
 - You may have issues with running the executable on older versions of macOS [due to a limitation of PyInstaller](https://stackoverflow.com/questions/49908236/pyinstaller-executable-fails-on-old-os-x). GitHub is configured to compile the tool for Windows, macOS, and Linux (Ubuntu) on the latest available version of each operating system.
 
 ### Linux
 
 - Download the latest Linux release from [the Releases tab](https://github.com/chilli-axe/mpc-autofill/releases),
 - Your computer will probably not recognise the file as an executable, preventing you from running it in the Terminal. [This guide by Apple](https://support.apple.com/en-au/guide/terminal/apdd100908f-06b3-4e63-8a87-32e71241bab4/mac) has further information on the topic. Fixing it is easy:
-  - Put `autofill-linux` and your XML file on your desktop
+  - Put `autofill-linux` and your XML files on your desktop
   - Open the Terminal,
   - Type the following commands into the terminal window, one at a time (you can copy and paste them from here):
     - `cd ~/Desktop`
     - `chmod +x autofill-linux`
     - `./autofill-linux`
+
+## Features
+
+### Download and Process Images
+
+- The tool integrates with the Google Drive API to download all images required for your project in the background.
+- Images are uploaded and processed in MakePlayingCards when they've been downloaded.
+- By default, the tool will downscale your images to 800 DPI (the maximum resolution that MakePlayingCards's digital press prints up to) to save time and bandwidth.
+  - More information can be found about this feature in the Command-Line Arguments section below.
+
+### Process XML Files
+
+- The tool can process any number of XML files you choose in the startup phase.
+- By default, the tool will inspect your projects and combine them into fewer MakePlayingCards orders.
+  - For example, if you give the tool a 200 card XML and a 300 card XML, the tool will combine them into a single 500 card MakePlayingCards order.
+    - This is more cost-effective for you to print.
+  - More information can be found about this feature in the Command-Line Arguments section below.
+
+### MakePlayingCards Automation
+
+- The tool automates the MakePlayingCards UI through an instance of a test browser running on your computer.
+
+  - It controls your browser with Selenium, a well established browser automation library.
+
+- By default, each XML file you process will be created as a new order in MakePlayingCards.
+
+  - At the start of processing an order, the tool will ask you whether you are processing it for the first time, or if it should pick up where it left off last time.
+  - Selecting the latter supports the use case where you get halfway through processing an order and need to come back to it later.
+  - Some notes on how editing an existing project with `--skipsetup` works:
+    - The project's bracket and quantity will be automatically adjusted according to the order being processed,
+    - Any slots which have already been filled will not be refilled,
+    - If an image is now allocated to more slots, the tool will fill the unfilled slots with the image from the first filled slot for that image.
+
+- By default, the tool will save its progress to your MakePlayingCards account every few cards.
+
+  - In the event that something goes wrong and the process falls over, you can pick back up where you left off.
+  - It will prompt you to sign into your MakePlayingCards account at startup to support this.
 
 ## Command-Line Arguments
 
@@ -66,17 +103,20 @@ By default, the tool will auto-fill your project into https://makeplayingcards.c
 - https://printerstudio.com
 - https://printerstudio.de
 
-### Editing Existing Projects (`--skipsetup`)
+### Order Combination (`--combine-orders`, \`--no-combine-orders')
 
-**If no command line arguments are given, the tool will prompt you to specify this.**
+By default, the tool will inspect each XML file you specify and combine them into fewer MakePlayingCards projects.
 
-By default, the tool will create the order as a new MPC project. The tool also supports continuing with saved MPC projects - run the program with the command line argument `--skipsetup` to use this functionality or 'y' when prompted. You will be prompted to log into MPC, navigate to a saved project, and continue editing it before the program will continue.
+This lets you give the tool several small XMLs - for example, if you're preparing a MakePlayingCards order on behalf of a few friends, and each friend sends you the XML for the cards they want.
 
-Some notes on how editing an existing project with `--skipsetup` works:
+Some notes on how order combination works:
 
-- The project's bracket and quantity will be automatically adjusted according to the XML being processed,
-- Any slots which have already been filled will not be refilled,
-- If an image is now allocated to more slots, the tool will fill the unfilled slots with the image from the first filled slot for that image.
+- The tool identifies how it can combine orders based on their cardstock and surface finish (foil/nonfoil) matching.
+- In the event that the XMLs for a given cardstock and surface finish exceed MakePlayingCards's maximum order size of 612 cards, the tool will prompt you about how to proceed. It currently supports:
+  - Splitting every 612 cards - e.g. 900 cards would be split as 612 and 288
+  - Splitting according to splits you type in - e.g. 900 cards could be split as 500 and 400
+
+You can opt out of this behaviour by specifying the `--no-combine-orders` command-line argument.
 
 ## Automatically Saving Projects (`--auto-save/--no-auto-save`, `--auto-save-threshold`)
 
@@ -138,7 +178,11 @@ pre-commit install
 pip install -r requirements.txt
 ```
 
-3. Run the tool:
+3. Save your Google Drive API credentials (in JSON format) as `client_secrets.json` within the `desktop-tool` folder.
+
+- See Google's documentation about how to do this here: https://developers.google.com/workspace/guides/create-credentials#service-account
+
+4. Run the tool:
 
 ```shell
 python autofill.py

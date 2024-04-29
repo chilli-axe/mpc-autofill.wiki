@@ -1,6 +1,6 @@
 # Overview
 
-The desktop tool relies on the following Google Script endpoints for data retrieval. The endpoint URLs are hard-coded into the tool.
+The frontend relies on the following Google Script endpoints for data retrieval.
 
 # Image Name Script
 
