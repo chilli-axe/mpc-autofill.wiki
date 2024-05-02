@@ -156,6 +156,12 @@ This argument controls which algorithm is used for downscaling images in post-pr
 
 The documentation for how each algorithm compares is here: https://pillow.readthedocs.io/en/stable/handbook/concepts.html#filters-comparison-table
 
+### Debug Logging (`--debug-logs/--no-debug-logs`)
+
+This argument controls whether detailed debug logs are written to `autofill_log.txt`. If you are seeing unexpected behaviour and you can reproduce it reliably, please run the tool with `--debug-logs` and provide the logs when posting your bug report.
+
+The tool will always write crash logs to `autofill_crash_log.txt` in the event of an uncaught exception. If you are hitting an uncaught exception, please provide these logs when posting your bug report.
+
 # Developer Guide
 
 ## Stack
