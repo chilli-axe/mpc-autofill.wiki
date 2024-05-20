@@ -162,6 +162,20 @@ This argument controls whether detailed debug logs are written to `autofill_log.
 
 The tool will always write crash logs to `autofill_crash_log.txt` in the event of an uncaught exception. If you are hitting an uncaught exception, please provide these logs when posting your bug report.
 
+# Debugging
+
+## `invalid_grant: Invalid JWT`
+### Description
+* An error message that looks like this:
+
+```
+invalid_grant: Invalid JWT: Token must be a short-lived token (60 minutes) and in a reasonable timeframe. Check your iat and exp values in the JWT claim.
+```
+
+### Resolution
+* Ensure your system clock is correct
+* See https://github.com/chilli-axe/mpc-autofill/issues/239 for more detail
+
 # Developer Guide
 
 ## Stack
