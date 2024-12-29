@@ -99,14 +99,14 @@ If you aim to contribute to MPCAutofill or are familiar with running Django loca
 
 ### Step-by-Step Instructions
 
-<b><em>All steps with the prefix \[PROD\] are only needed if you are deploying this web app in a production environment. For running the application locally or for development, you can skip these steps.</em></b>
+<b><em>All steps with the prefix [PROD] are only needed if you are deploying this web app in a production environment. For running the application locally or for development, you can skip these steps.</em></b>
 
 1. Clone this repo somewhere on your server/local computer. This will be referred to as the `$working_directory`.
 1. If you are using an IDE to run the Django commands and are NOT using Windows: go to the `$working_directory/.run` directory and for each XML file delete the option `SDK_HOME`
 1. Add the file `$working_directory/MPCAutofill/MPCAutofill/.env` to edit any environment variables used in `$working_directory/MPCAutofill/MPCAutofill/settings.py`.
    IN ORDER TO RUN THE APP LOCALLY, YOU MUST ADD `DJANGO_DEBUG=on` TO THE `$working_directory/MPCAutofill/MPCAutofill/.env` FILE
-1. **\[PROD\]** In the `$working_directory`, create a folder called `staticroot` for static assets
-1. **\[PROD\]** Deploy the Django project (I'm using DigitalOcean for Ubuntu) with a webserver (I'm using Apache) and serve static files with another webserver if you want (I was previously using nginx but now I just serve static files with Apache as well)
+1. **[PROD]** In the `$working_directory`, create a folder called `staticroot` for static assets
+1. **[PROD]** Deploy the Django project (I'm using DigitalOcean for Ubuntu) with a webserver (I'm using Apache) and serve static files with another webserver if you want (I was previously using nginx but now I just serve static files with Apache as well)
 1. Install Elasticsearch based on your OS, or with Docker ([Installation Guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html))
    1. It might make the most sense to unzip the Elasticsearch directory into your `$working_directory`
    1. Optionally, add the executables to your PATH for easy terminal access (add `location-of-package/elasticsearch-<VERSION_NUM>/bin` to your PATH)
@@ -142,7 +142,7 @@ If you aim to contribute to MPCAutofill or are familiar with running Django loca
 0 0 * * SUN bash /root/mpc-autofill/sync_dfcs
 ```
 
-17. **\[PROD\]** Deploy two Google Script according to the code specified in `autofill.py` and adjust the URLs in that script to point to your GS endpoints
+17. **[PROD]** Deploy two Google Script according to the code specified in `autofill.py` and adjust the URLs in that script to point to your GS endpoints
 01. (At this point elasticsearch should be running and you should be inside the virtual environment)
     In `$working_directory/MPCAutofill`, run the command `python manage.py runserver` to start the local Django server.
 01. Open your web browser and go to http://127.0.0.1:8000/
