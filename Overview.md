@@ -19,11 +19,18 @@ MPC Autofill is intended to streamline and automate this process as much as poss
 - The desktop tool automates the process of turning your MPC Autofill project into an order with MakePlayingCards.com. It does this by downloading your project's full-res images from Google Drive while controlling your browser and automating the drag and drop process.
 
 # Using MPC Autofill
+## Getting Started
+* Find the URL for the MPC Autofill server for the game you'd like to print cards for.
+* Try navigating to the URL in your browser:
+  * If the site loads - great, move on to the next section.
+  * If it doesn't load - your community is probably hosting the backend server without the web frontend (i.e. headlessly.)
+    * In this case, navigate to [the MPC Autofill web frontend](https://mpcautofill.github.io). Click the **Configure Server** button in the top-right and paste the URL of your community's server.
 
-1. Find the link to the MPC Autofill server for the game you'd like to print cards for.
-1. Start by navigating to [the MPC Autofill web frontend](https://mpcautofill.github.io). Click the **Configure Server** button in the top-right and paste the link to your game's server.
-1. Navigate to the project editor and upload the list of cards you'd like to print.
-1. After the search results for your list have been populated, use the editor to select your favourite versions of each card.
-1. When you're ready to place your order with MakePlayingCards, export your project as an XML file from the editor.
-1. Download the latest release of the desktop tool from [GitHub](https://github.com/chilli-axe/mpc-autofill/releases).
-1. Follow the instructions [here](Desktop-Tool) for how to use the desktop tool to place your order.
+## Creating Your Project
+* Navigate to the project editor and upload the list of cards you'd like to print.
+* After the search results for your list have been populated, use the editor to select your favourite versions of each card.
+
+## Placing Your Order
+* When you're ready to place your order with MakePlayingCards, export your project as an XML file from the editor.
+* Download the latest release of the desktop tool from [GitHub](https://github.com/chilli-axe/mpc-autofill/releases).
+* Follow the instructions [here](Desktop-Tool) for how to use the desktop tool to place your order.
