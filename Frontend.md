@@ -23,7 +23,7 @@
 - Follow these steps if you're looking to contribute to this repo or otherwise want to set up MPC Autofill on your machine.
 - You will also need to follow the steps for the backend (in `/MPCAutofill`) for a complete environment.
 - From a clean installation of your OS of choice, you will need:
-  - The latest version of `npm`.
+  - Node 22.15 and the corresponding npm version.
   - As described in the root-level README doc, you will need the latest version of the Python `pre-commit` package.
   - The web browser of your choice.
 
