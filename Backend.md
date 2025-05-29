@@ -135,14 +135,7 @@ If you aim to contribute to MPCAutofill or are familiar with running Django loca
 1. In `$working_directory/MPCAutofill`, run the command `python manage.py import_sources` to sync sources in `$working_directory/MPCAutofill/drives.csv` to the database (optionally specifying a particular drive to sync with `-d <drivename>`)
 1. (Elasticsearch must be running for this script to work)
    In `$working_directory/MPCAutofill`, run the command `python manage.py update_database` to populate the database with cards from the sources loaded with `import_sources`
-1. Optionally, create a cronjob to periodically run the database updater command, to ensure MPC Autofill reflects the current state of the linked Drives, and another cronjob to periodically synchronise the double-faced cards table with Scryfall:
-
-```
-0 0 * * * bash /root/mpc-autofill/update_database >> /root/db_update.txt 2>&1
-0 0 * * SUN bash /root/mpc-autofill/sync_dfcs
-```
-
-17. **[PROD]** Deploy two Google Script according to the code specified in `autofill.py` and adjust the URLs in that script to point to your GS endpoints
+1. **[PROD]** Deploy two Google Script according to the code specified in `autofill.py` and adjust the URLs in that script to point to your GS endpoints
 01. (At this point elasticsearch should be running and you should be inside the virtual environment)
     In `$working_directory/MPCAutofill`, run the command `python manage.py runserver` to start the local Django server.
 01. Open your web browser and go to http://127.0.0.1:8000/
