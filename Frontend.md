@@ -74,6 +74,8 @@ Relevant Next.js docs: https://nextjs.org/docs/basic-features/environment-variab
 
 A summary of the environment variables used in this project and their purposes is below:
 
-| Name                      | Description                                                                                                                                                    |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_BACKEND_URL` | Specifying this will force the frontend to communicate with this URL (rather than allowing users to specify the backend for the frontend to communicate with). |
+| Name                           | Description                                                                                                                                                                                                                                                           |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_BACKEND_URL`      | Specifying this will force the frontend to communicate with this URL (rather than allowing users to specify the backend for the frontend to communicate with).                                                                                                        |
+| `NEXT_PUBLIC_IMAGE_BUCKET_URL` | This is one of two environment variables hooking into this project's thumbnail caching solution, referring to the public URL of a Cloudflare R2 bucket. The frontend will attempt to load each thumbnail from this bucket.                                            |
+| `NEXT_PUBLIC_IMAGE_WORKER_URL` | This is one of two environment variables hooking into this project's thumbnail caching solution, referring to the public URL of a Cloudflare worker. The frontend will fall back on attempting to thumbails from this worker when they are unavailable in the bucket. |
