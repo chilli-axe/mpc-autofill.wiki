@@ -43,6 +43,14 @@ Once the autofilling process completes, you can either complete and pay for your
     - `chmod +x autofill-linux`
     - `./autofill-linux`
 
+## Reporting a Bug
+
+If the tool crashes while running, please create an Issue in the GitHub repository.
+
+The tool will write crash logs to `autofill_crash_log.txt` in the event of an uncaught exception. Please provide these logs when posting your bug report.
+
+Additionally, if you can reliably reproduce this bug, debug logs are often very helpful with diagnosis. Please run the tool with the argument `--write-debug-logs`, which will cause the tool to write debug logs to `autofill_logs.txt`. If possible, please provide these logs when posting your bug report.
+
 ## Features
 
 ### Download and Process Images
@@ -66,25 +74,36 @@ Once the autofilling process completes, you can either complete and pay for your
 
   - It controls your browser with Selenium, a well established browser automation library.
 
-- By default, each XML file you process will be created as a new order in MakePlayingCards.
+- When you start processing an order, the tool will ask you **how** you would like to autofill it into MakePlayingCards.
+  At time of writing, the following modes are supported:
 
-  - At the start of processing an order, the tool will ask you whether you are processing it for the first time, or if it should pick up where it left off last time.
-  - Selecting the latter supports the use case where you get halfway through processing an order and need to come back to it later.
-  - Some notes on how editing an existing project with `--skipsetup` works:
-    - The project's bracket and quantity will be automatically adjusted according to the order being processed,
-    - Any slots which have already been filled will not be refilled,
-    - If an image is now allocated to more slots, the tool will fill the unfilled slots with the image from the first filled slot for that image.
+  - Create a new MakePlayingCards project:
+    - This is the default mode and should be used in most cases.
+  - Add more cards to an existing MakePlayingCards project:
+    - You will be asked to sign into your MakePlayingCards account, then select an existing MakePlayingCards project for the tool to work on.
+    - The order you have selected for processing will be added onto the end of this MakePlayingCards project.
+      The existing cards in the MakePlayingCards project will not be modified.
+  - Continue editing an existing MakePlayingCards project:
+    - You will be asked to sign into your MakePlayingCards account, then select an existing MakePlayingCards project for the tool to work on.
+    - The existing MakePlayingCards project will be modified to **match** the order you have selected for processing.
+      This may involve modifying card slots in the MakePlayingCards project which have already been filled.
+    - This mode suits the following use cases:
+      - You are partway through auto-filling an order and would like to pick up where you left off
+      - You have run the tool on your order, then made further changes to it in the MPC Autofill editor, and you would like to reflect these changes in the MakePlayingCards project.
 
 - By default, the tool will save its progress to your MakePlayingCards account every few cards.
-
-  - In the event that something goes wrong and the process falls over, you can pick back up where you left off.
-  - It will prompt you to sign into your MakePlayingCards account at startup to support this.
 
 ## Command-Line Arguments
 
 ### Help (`--help`)
 
 Passing the tool this command line argument will display a list of all valid command line arguments you can pass it.
+
+### Specifying a Directory (`-d`, `--directory`)
+
+By default, the tool will operate in the directory where the program is stored - looking for XML files & storing downloaded card images in this directory.
+
+The `--directory` argument allows specifying the directory for the tool to operate in.
 
 ### Specifying a Browser (`-b`, `--browser`, `--binary-location`)
 
@@ -103,7 +122,7 @@ By default, the tool will auto-fill your project into https://makeplayingcards.c
 - https://printerstudio.com
 - https://printerstudio.de
 
-### Order Combination (`--combine-orders`, \`--no-combine-orders')
+### Order Combination (`--combine-orders`/`--no-combine-orders`)
 
 By default, the tool will inspect each XML file you specify and combine them into fewer MakePlayingCards projects.
 
@@ -118,7 +137,7 @@ Some notes on how order combination works:
 
 You can opt out of this behaviour by specifying the `--no-combine-orders` command-line argument.
 
-## Automatically Saving Projects (`--auto-save/--no-auto-save`, `--auto-save-threshold`)
+## Automatically Saving Projects (`--auto-save`/`--no-auto-save`, `--auto-save-threshold`)
 
 **If no command line arguments are given, the tool will prompt you to specify this.**
 
@@ -132,7 +151,7 @@ You can opt out of this behaviour when the tool prompts you or by passing the `-
 
 You can optionally export the downloaded images to a PDF which can be uploaded to a card printing site by using the `--exportpdf` command line argument. Once the images are downloaded, press enter and you'll be presented with a few questions. If you plan to upload the PDFs to MakePlayingCards, select `yes` when asked about storing the separate faces in their own PDF. If you plan to use DriveThruCards, select `no` for that question, and then set the number of cards to include per exported file. If using DriveThruCards, be aware that they have a file size upload limit of 1gb, so depending on the file size of the selected images, your order may need to be set to a lower number, like 30 or 40 cards.
 
-### Preventing System Sleep (`--allowsleep/--disallow-sleep`)
+### Preventing System Sleep (`--allowsleep`/`--disallow-sleep`)
 
 By default, your computer is prevented from falling asleep during execution. This might require sudo/admin permissions on linux.
 
@@ -156,11 +175,22 @@ This argument controls which algorithm is used for downscaling images in post-pr
 
 The documentation for how each algorithm compares is here: https://pillow.readthedocs.io/en/stable/handbook/concepts.html#filters-comparison-table
 
-### Debug Logging (`--debug-logs/--no-debug-logs`)
+### Debug Logging (`--write-debug-logs`, `--log-level`)
 
-This argument controls whether detailed debug logs are written to `autofill_log.txt`. If you are seeing unexpected behaviour and you can reproduce it reliably, please run the tool with `--debug-logs` and provide the logs when posting your bug report.
+The `--write-debug-logs` argument controls whether detailed debug logs are written to `autofill_log.txt`. If you are seeing unexpected behaviour and you can reproduce it reliably, please run the tool with `--write-debug-logs` and provide the logs when posting your bug report.
 
-The tool will always write crash logs to `autofill_crash_log.txt` in the event of an uncaught exception. If you are hitting an uncaught exception, please provide these logs when posting your bug report.
+The `--log-level` argument controls what logs are printed to the terminal (stdout) as the tool runs.
+
+This defaults to `INFO`. Allowed values for this argument are:
+
+- `CRITICAL`
+- `FATAL`
+- `ERROR`
+- `WARNING`
+- `WARN`
+- `INFO`
+- `DEBUG`
+- `NOTSET`
 
 # Debugging
 
