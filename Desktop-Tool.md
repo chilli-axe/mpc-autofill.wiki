@@ -1,6 +1,6 @@
 # Overview
 
-This tool ingests XML files generated with this project's web component, and:
+This tool ingests XML files generated with this project's web frontend, and:
 
 - Downloads the images in your order from Google Drive (into the directory `/cards` from the executable's location),
 - Uses Selenium (browser automation) for Chromium browsers to automatically populate your order with [MakePlayingCards.com](https://makeplayingcards.com).
@@ -13,35 +13,36 @@ Once the autofilling process completes, you can either complete and pay for your
 
 ## Running the Tool
 
-### Windows
-
 - Download the latest Windows release from [the Releases tab](https://github.com/chilli-axe/mpc-autofill/releases),
-- Move the executable file into the same directory as your XML order,
-- Double-click the executable to run. If you have multiple XML files in the directory, you will be prompted to select which ones to process. **Do not** run it by dragging your XML files onto it.
-- If text doesn't seem to render properly (bold text and progress bars don't work), try right-clicking on the window, opening Properties, and setting the font to `Cascadia Mono`. You may also want to configure `cmd.exe` to default to this font.
+- Move the executable file into the same directory as your XML file/s (e.g. put them all on your desktop),
+- On Windows and macOS, run the tool on double-clicking it.
+  - **Do not** run it by dragging your XML file/s onto it.
+- On all platforms, you may run the tool from the command line. See the below section on Command-Line Arguments.
+
+### Platform-Specific Notes
+
+#### Windows
+
+- If text doesn't seem to render properly (bold text and progress bars don't work), try right-clicking on the window, opening Properties, and setting the font to `Cascadia Mono`.
+- You may also want to configure `cmd.exe` to default to this font.
 
 ### macOS
 
-- Download the latest macOS release from [the Releases tab](https://github.com/chilli-axe/mpc-autofill/releases),
-- Your computer will probably not recognise the file as an executable, preventing you from double-clicking to run it. [This guide by Apple](https://support.apple.com/en-au/guide/terminal/apdd100908f-06b3-4e63-8a87-32e71241bab4/mac) has further information on the topic. Fixing it is easy:
-  - Put `autofill-macos` and your XML file on your desktop
-  - Open the Terminal (this is located in `Applications/Utilities`),
-  - Type the following commands into the terminal window, one at a time (you can copy and paste them from here):
-    - `cd ~/Desktop`
-    - `chmod +x autofill-macos`
-  - Run the tool by double-clicking it. **Do not** run it by dragging your XML files onto it.
-- You may have issues with running the executable on older versions of macOS [due to a limitation of PyInstaller](https://stackoverflow.com/questions/49908236/pyinstaller-executable-fails-on-old-os-x). GitHub is configured to compile the tool for Windows, macOS, and Linux (Ubuntu) on the latest available version of each operating system.
+- When you run the tool for the first time after downloading it, you will need to follow these steps:
+
+| <img src="https://github.com/user-attachments/assets/b282e8bf-75f6-42f2-b33b-b47ef702dbec" /> | <img src="https://github.com/user-attachments/assets/60c07b2d-632d-41fd-acaa-ff91b81a93ab" /> | <img src="https://github.com/user-attachments/assets/c9d493b6-e23e-4cd2-b4c2-aa671076ce50" /> |
+| --- | --- | --- |
+| 1. macOS initially prevents you from running the software. | 2. Open **System Preferences**, navigate to **Privacy & Security**, and click **Open Anyway**. | 3. Click **Open** in the next confirmation dialog. |
 
 ### Linux
 
-- Download the latest Linux release from [the Releases tab](https://github.com/chilli-axe/mpc-autofill/releases),
-- Your computer will probably not recognise the file as an executable, preventing you from running it in the Terminal. [This guide by Apple](https://support.apple.com/en-au/guide/terminal/apdd100908f-06b3-4e63-8a87-32e71241bab4/mac) has further information on the topic. Fixing it is easy:
-  - Put `autofill-linux` and your XML files on your desktop
+- You must run the tool through the command line (rather than double-clicking on it) on Linux.
+- For example:
+  - Put `autofill-linux.bin` and your XML file/s on your desktop,
   - Open the Terminal,
   - Type the following commands into the terminal window, one at a time (you can copy and paste them from here):
     - `cd ~/Desktop`
-    - `chmod +x autofill-linux`
-    - `./autofill-linux`
+    - `./autofill-linux.bin`
 
 ## Reporting a Bug
 
@@ -71,12 +72,9 @@ Additionally, if you can reliably reproduce this bug, debug logs are often very 
 ### MakePlayingCards Automation
 
 - The tool automates the MakePlayingCards UI through an instance of a test browser running on your computer.
-
   - It controls your browser with Selenium, a well established browser automation library.
-
 - When you start processing an order, the tool will ask you **how** you would like to autofill it into MakePlayingCards.
   At time of writing, the following modes are supported:
-
   - Create a new MakePlayingCards project:
     - This is the default mode and should be used in most cases.
   - Add more cards to an existing MakePlayingCards project:
@@ -90,7 +88,6 @@ Additionally, if you can reliably reproduce this bug, debug logs are often very 
     - This mode suits the following use cases:
       - You are partway through auto-filling an order and would like to pick up where you left off
       - You have run the tool on your order, then made further changes to it in the MPC Autofill editor, and you would like to reflect these changes in the MakePlayingCards project.
-
 - By default, the tool will save its progress to your MakePlayingCards account every few cards.
 
 ## Command-Line Arguments
@@ -179,9 +176,7 @@ The documentation for how each algorithm compares is here: https://pillow.readth
 
 The `--write-debug-logs` argument controls whether detailed debug logs are written to `autofill_log.txt`. If you are seeing unexpected behaviour and you can reproduce it reliably, please run the tool with `--write-debug-logs` and provide the logs when posting your bug report.
 
-The `--log-level` argument controls what logs are printed to the terminal (stdout) as the tool runs.
-
-This defaults to `INFO`. Allowed values for this argument are:
+The `--log-level` argument controls what logs are printed to the terminal (stdout) as the tool runs. This defaults to `INFO`. Allowed values for this argument are Python's standard log levels:
 
 - `CRITICAL`
 - `FATAL`
@@ -213,7 +208,7 @@ invalid_grant: Invalid JWT: Token must be a short-lived token (60 minutes) and i
 
 ## Stack
 
-The MPC Autofill desktop tool is a Python program that uses Selenium to control the user's Chromium browser, downloads Google Drive images through custom Google Scripts, processes images with numpy and pillow, and is distributed as executables with pyinstaller.
+The MPC Autofill desktop tool is a Python program that uses Selenium to control the user's Chromium browser, downloads Google Drive images through custom Google Scripts, processes images with numpy and pillow, and is compiled with [Nuitka](https://nuitka.net/).
 
 ## Local Environment Setup
 
@@ -261,5 +256,7 @@ coverage report
 
 From the `desktop-tool` directory:
 
-- Build with PyInstaller - `pyinstaller autofill.spec`,
-- The resultant executable will be in `/autofill/dist`.
+- Install imageio: `pip install imageio`,
+  - This is required by Nuitka due to applying an `.ico` icon to compiled artifacts.
+- Build with Nuitka - `python -m nuitka autofill.py`,
+- The resultant executable will be in `/build`.
