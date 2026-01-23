@@ -46,4 +46,4 @@ This section of the docs only discusses each project component at a high level. 
 - Located in `/desktop-tool`.
 - Responsible for parsing XML orders, downloading images from Google Drive, and automating MPC's order creation interface.
 - Stack:
-  - A Click CLI which is compiled and distributed (in GitHub Releases) as an executable with Pyinstaller.
+  - A Click CLI which is compiled and distributed (in GitHub Releases) as an executable with Nuitka.

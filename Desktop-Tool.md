@@ -243,7 +243,7 @@ From the `desktop-tool/tests` directory:
 1. Run the tests:
 
 ```shell
-coverage run -m pytest test_desktop_client.py
+coverage run -m pytest test_desktop_tool.py
 ```
 
 2. Report on code coverage:
