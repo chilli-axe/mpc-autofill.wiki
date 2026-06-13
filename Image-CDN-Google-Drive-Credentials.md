@@ -79,5 +79,3 @@ wrangler secret put GOOGLE_CLIENT_ID
 wrangler secret put GOOGLE_CLIENT_SECRET
 wrangler secret put GOOGLE_REFRESH_TOKEN
 ```
-
-`GOOGLE_CLIENT_ID` is passed as a plain environment variable (not a Wrangler secret) — set it in `wrangler.toml` under `[vars]` or pass it via `--var` when deploying.
