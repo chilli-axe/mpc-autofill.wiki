@@ -1,6 +1,6 @@
 # Overview
 
-The frontend relies on the following Google Script endpoints for data retrieval.
+These endpoints are no longer used by MPC Autofill but are documented here for posterity.
 
 # Image Name Script
 
